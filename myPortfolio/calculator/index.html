@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <!-- <link rel="stylesheet" href="style.css" /> -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=backspace"
+    />
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+      body {
+        width: 99%;
+        height: 99vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        /* background-color: aqua; */
+        background: linear-gradient(
+          -45deg,
+          #ee7752,
+          #e73c7e,
+          #23a6d5,
+          #23d5ab,
+          #667eea,
+          #764ba2
+        );
+        background-size: 400% 400%;
+
+        animation: gradientShift 15s ease infinite;
+        /* z-index: -1; */
+        font-family: sans-serif;
+      }
+
+      @media only screen and (max-width: 600px) {
+        body {
+          width: 95%;
+          height: 100%;
+          margin-top: 100px;
+        }
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .floating-shapes {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .shape {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        animation: float 20s infinite linear;
+      }
+
+      .shape:nth-child(1) {
+        width: 80px;
+        height: 80px;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .shape:nth-child(2) {
+        width: 120px;
+        height: 120px;
+        left: 20%;
+        animation-delay: 2s;
+      }
+
+      .shape:nth-child(3) {
+        width: 60px;
+        height: 60px;
+        left: 70%;
+        animation-delay: 4s;
+      }
+
+      .shape:nth-child(4) {
+        width: 100px;
+        height: 100px;
+        left: 80%;
+        animation-delay: 6s;
+      }
+
+      .shape:nth-child(5) {
+        width: 90px;
+        height: 90px;
+        left: 20%;
+        animation-delay: 8s;
+      }
+
+      .shape:nth-child(6) {
+        width: 150px;
+        height: 150px;
+        left: 47%;
+        animation-delay: 5s;
+      }
+
+      .shape:nth-child(7) {
+        width: 60px;
+        height: 60px;
+        left: 59%;
+        animation-delay: 8s;
+      }
+
+      .shape:nth-child(8) {
+        width: 40px;
+        height: 40px;
+        left: 78%;
+        animation-delay: 8s;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .calculator {
+        height: 350px;
+        width: 250px;
+        /* background-color: black; */
+        border-radius: 10px;
+        border: 2px solid white;
+        /* display: inline flex; */
+
+        background: linear-gradient(
+          -45deg,
+          #ee7752,
+          #e73c7e,
+          #23a6d5,
+          #23d5ab,
+          #667eea,
+          #764ba2
+        );
+        background-size: 400% 400%;
+
+        animation: gradientShift 5s ease infinite;
+      }
+
+      input {
+        height: 40px;
+        width: 245px;
+        font-size: 33px;
+        border-radius: 10px 10px 0 0;
+        border: none;
+        border-bottom: 2px solid white;
+        background-color: transparent;
+        color: white;
+        text-align: right;
+        /* margin-right: 2px; */
+        padding: 2px;
+      }
+
+      input:focus {
+        outline: none;
+      }
+
+      button {
+        height: 50px;
+        width: 50px;
+        border: none;
+        border: 1px solid;
+        border-radius: 50%;
+        margin-left: 7px;
+        margin-top: 8px;
+        font-size: 22px;
+        /* background-color: rgba(66, 64, 64, 0.5); */
+        background-color: transparent;
+        color: white;
+      }
+
+      button:hover {
+        border: 2px solid rgb(99, 99, 99);
+      }
+
+      #equal-btn {
+        background-color: hsl(16, 100%, 54%);
+      }
+
+      .dark {
+        background-color: rgba(54, 53, 53, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-shapes">
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+      <div class="shape"></div>
+    </div>
+
+    <div class="calculator">
+      <input type="text" name="calc" id="display" placeholder="0" disabled />
+      <div class="keys">
+        <button onclick="clearDisplay()" class="dark">AC</button>
+        <button onclick="appendValue('%')" class="dark">%</button>
+        <button onclick="cleardigit()" class="dark">
+          <span style="font-size: 20px" class="material-symbols-outlined">
+            backspace
+          </span>
+        </button>
+        <button onclick="appendValue('/')" class="dark">/</button>
+      </div>
+      <div class="keys">
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('*')" class="dark">*</button>
+      </div>
+      <div class="keys">
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('-')" class="dark">-</button>
+      </div>
+      <div class="keys">
+        <button onkeypress="appendValue('1')" onclick="appendValue('1')">
+          1
+        </button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="appendValue('+')" class="dark">+</button>
+      </div>
+      <div class="keys">
+        <button onclick="appendValue('00')">00</button>
+        <button onclick="appendValue('0')">0</button>
+        <button onclick="appendValue('.')">.</button>
+        <button onclick="calculateResult()" id="equal-btn">=</button>
+      </div>
+    </div>
+
+    <script>
+      const display = document.getElementById("display");
+
+      console.dir(display);
+
+      function appendValue(value) {
+        display.value += value;
+      }
+
+      function clearDisplay() {
+        display.value = "";
+      }
+
+      function cleardigit() {
+        display.value = display.value.slice(0, -1);
+      }
+
+      function calculateResult() {
+        try {
+          const result = eval(display.value);
+
+          if (typeof result === "number") {
+            display.value = result;
+          } else {
+            display.value = "Error";
+          }
+        } catch (error) {
+          display.value = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>
